@@ -1,0 +1,92 @@
+/*
+ * TaskForm.css — Styles for the Task Form Component
+ *
+ * - Clean form layout with proper spacing
+ * - Blue submit button
+ * - Input focus state with blue border
+ * - Responsive on mobile
+ */
+
+/* === Form Container === */
+.task-form {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 24px;
+}
+
+/* === Form Group (label + input pair) === */
+.task-form-group {
+  margin-bottom: 16px;
+}
+
+/* === Labels === */
+.task-form-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+/* === Text Input === */
+.task-form-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1e293b;
+  background-color: #f9fafb;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.task-form-input:focus {
+  border-color: #2563eb;       /* Blue border on focus */
+  background-color: #ffffff;   /* White background on focus */
+  outline: none;
+}
+
+/* === Textarea === */
+.task-form-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1e293b;
+  background-color: #f9fafb;
+  resize: vertical;           /* Allow vertical resizing only */
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.task-form-textarea:focus {
+  border-color: #2563eb;
+  background-color: #ffffff;
+  outline: none;
+}
+
+/* === Submit Button === */
+.task-form-submit {
+  width: 100%;
+  padding: 12px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+  margin-top: 8px;
+}
+
+.task-form-submit:hover {
+  background-color: #1d4ed8;  /* Darker blue on hover */
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .task-form {
+    padding: 16px;
+  }
+}

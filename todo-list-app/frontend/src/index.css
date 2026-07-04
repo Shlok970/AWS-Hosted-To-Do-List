@@ -1,0 +1,60 @@
+/*
+ * index.css — Global CSS Reset & Base Styles
+ *
+ * This file sets up a clean foundation for the entire app:
+ * - Resets margins and padding so every browser starts the same
+ * - Sets box-sizing to border-box (makes sizing elements way easier)
+ * - Defines the base font and background color
+ */
+
+/* === CSS Reset === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;  /* Width/height include padding and border */
+  margin: 0;
+  padding: 0;
+}
+
+/* === Base Body Styles === */
+body {
+  /* System font stack — uses the OS's native font for a clean look */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;   /* Smoother fonts on Mac */
+  -moz-osx-font-smoothing: grayscale;    /* Smoother fonts on Firefox */
+  background-color: #f5f7fa;  /* Light gray page background */
+  color: #1e293b;             /* Dark slate text color */
+  line-height: 1.6;           /* Comfortable line spacing */
+}
+
+/* === Smooth Scrolling === */
+html {
+  scroll-behavior: smooth;  /* Smooth scroll when clicking anchor links */
+}
+
+/* === Base Link Styles === */
+a {
+  text-decoration: none; /* Remove default underlines from links */
+  color: inherit;        /* Links inherit parent text color by default */
+}
+
+/* === Base List Styles === */
+ul, ol {
+  list-style: none;  /* Remove default bullet points */
+}
+
+/* === Base Button Reset === */
+button {
+  cursor: pointer;  /* Show pointer cursor on all buttons */
+  border: none;     /* Remove default button border */
+  outline: none;    /* Remove default outline (we'll add our own focus styles) */
+  font-family: inherit;  /* Use the same font as the rest of the app */
+}
+
+/* === Base Input Reset === */
+input, textarea, select {
+  font-family: inherit;  /* Use the same font as the rest of the app */
+  font-size: inherit;    /* Match font size to parent */
+}

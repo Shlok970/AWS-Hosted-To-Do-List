@@ -1,0 +1,45 @@
+/*
+ * SearchBar.css — Styles for the Search Bar Component
+ *
+ * - Rounded input with light gray background
+ * - Focus: white background + blue border
+ * - Search icon positioned inside the input
+ */
+
+/* === Search Bar Container === */
+.search-bar {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+/* === Search Icon (positioned inside the input) === */
+.search-bar-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  pointer-events: none;  /* Clicks pass through to the input */
+}
+
+/* === Search Input === */
+.search-bar-input {
+  width: 100%;
+  padding: 12px 14px 12px 42px;  /* Extra left padding for the icon */
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: #1e293b;
+  background-color: #f1f5f9;    /* Light gray background */
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.search-bar-input:focus {
+  border-color: #2563eb;         /* Blue border on focus */
+  background-color: #ffffff;     /* White background on focus */
+  outline: none;
+}
+
+.search-bar-input::placeholder {
+  color: #94a3b8;  /* Light gray placeholder text */
+}

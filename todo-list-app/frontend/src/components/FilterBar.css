@@ -1,0 +1,79 @@
+/*
+ * FilterBar.css — Styles for the Filter Bar Component
+ *
+ * - Button group with rounded ends
+ * - Active button: blue background, white text
+ * - Inactive button: white background, gray text
+ */
+
+/* === Filter Bar Container === */
+.filter-bar {
+  display: flex;
+  gap: 0;  /* No gap — buttons touch each other for a grouped look */
+  margin-bottom: 20px;
+}
+
+/* === Individual Filter Buttons === */
+.filter-btn {
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background-color: #ffffff;
+  color: #64748b;
+  border: 2px solid #e5e7eb;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  /* Remove border-radius by default — we'll add it to first/last only */
+  border-radius: 0;
+}
+
+/* Rounded left corners on the first button */
+.filter-btn:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+/* Rounded right corners on the last button */
+.filter-btn:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+/* Prevent double borders between buttons */
+.filter-btn + .filter-btn {
+  border-left: none;
+}
+
+/* === Active (Selected) Button === */
+.filter-btn-active {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+/* === Hover State (non-active buttons only) === */
+.filter-btn:not(.filter-btn-active):hover {
+  background-color: #f1f5f9;
+  color: #2563eb;
+}
+
+/* === Responsive: Stack buttons on very small screens === */
+@media (max-width: 480px) {
+  .filter-bar {
+    flex-direction: column;
+  }
+
+  .filter-btn {
+    border-radius: 0;
+  }
+
+  .filter-btn:first-child {
+    border-radius: 8px 8px 0 0;
+  }
+
+  .filter-btn:last-child {
+    border-radius: 0 0 8px 8px;
+  }
+
+  .filter-btn + .filter-btn {
+    border-left: 2px solid #e5e7eb;
+    border-top: none;
+  }
+}

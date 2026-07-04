@@ -1,0 +1,125 @@
+/*
+ * Login.css — Styles for the Login Page
+ *
+ * - Centered card on the page
+ * - Max-width 400px
+ * - White card with shadow
+ * - Blue submit button
+ */
+
+/* === Page Layout: Center the card vertically and horizontally === */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 60px);  /* Full height minus navbar */
+  padding: 20px;
+}
+
+/* === Login Card === */
+.login-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* === Title & Subtitle === */
+.login-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1e293b;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.login-subtitle {
+  font-size: 0.95rem;
+  color: #64748b;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* === Error Message === */
+.login-error {
+  background-color: #fef2f2;
+  color: #dc2626;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* === Form Groups === */
+.login-form-group {
+  margin-bottom: 16px;
+}
+
+.login-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+/* === Inputs === */
+.login-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1e293b;
+  background-color: #f9fafb;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.login-input:focus {
+  border-color: #2563eb;
+  background-color: #ffffff;
+  outline: none;
+}
+
+/* === Submit Button === */
+.login-submit {
+  width: 100%;
+  padding: 12px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+  margin-top: 8px;
+}
+
+.login-submit:hover {
+  background-color: #1d4ed8;
+}
+
+.login-submit:disabled {
+  background-color: #93c5fd;  /* Lighter blue when disabled */
+  cursor: not-allowed;
+}
+
+/* === Footer Link === */
+.login-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.login-footer-link {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.login-footer-link:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}

@@ -1,0 +1,152 @@
+/*
+ * Navbar.css — Styles for the Navigation Bar
+ *
+ * - Sticky top bar with white background and shadow
+ * - Responsive hamburger menu for mobile
+ * - Blue accent for interactive elements
+ */
+
+/* === Main Navbar Container === */
+.navbar {
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;  /* Ensures navbar stays above all other content */
+  height: 60px;
+}
+
+.navbar-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* === Brand / Logo === */
+.navbar-brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.navbar-brand:hover {
+  color: #1d4ed8;
+}
+
+/* === Navigation Links Container === */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* === Individual Nav Links === */
+.navbar-link {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #475569;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.navbar-link:hover {
+  background-color: #f1f5f9;
+  color: #2563eb;
+}
+
+/* Register link gets a special blue outline style */
+.navbar-link-register {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.navbar-link-register:hover {
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
+/* === Logout Button === */
+.navbar-logout-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  background-color: #fee2e2;
+  color: #dc2626;
+  transition: background-color 0.2s;
+}
+
+.navbar-logout-btn:hover {
+  background-color: #fecaca;
+}
+
+/* === Hamburger Button (hidden on desktop) === */
+.navbar-hamburger {
+  display: none;  /* Hidden by default on desktop */
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  padding: 4px;
+}
+
+.hamburger-line {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: #334155;
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Animate hamburger to X when menu is open */
+.navbar-hamburger.active .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar-hamburger.active .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-hamburger.active .hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* === Mobile Responsive Styles === */
+@media (max-width: 768px) {
+  /* Show the hamburger button on mobile */
+  .navbar-hamburger {
+    display: flex;
+  }
+
+  /* Stack nav links vertically in a dropdown */
+  .navbar-links {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    flex-direction: column;
+    padding: 16px 20px;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    /* Hidden by default — shown when 'open' class is added */
+    display: none;
+  }
+
+  .navbar-links.open {
+    display: flex;
+  }
+
+  .navbar-link,
+  .navbar-logout-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
