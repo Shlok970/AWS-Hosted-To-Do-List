@@ -1,0 +1,355 @@
+/* ═══════════════════════════════════════ */
+/* ═══ Trends Layout ═══ */
+/* ═══════════════════════════════════════ */
+.trends-page {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: fadeIn 0.4s ease;
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Header ═══ */
+/* ═══════════════════════════════════════ */
+.trends-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.trends-brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Title & Timeframe ═══ */
+/* ═══════════════════════════════════════ */
+.trends-title-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trends-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  letter-spacing: 0.1em;
+}
+
+.trends-title-sec h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.timeframe-toggle {
+  display: flex;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  margin-top: 8px;
+  width: fit-content;
+  overflow: hidden;
+}
+
+.time-btn {
+  padding: 8px 24px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  transition: all 0.2s;
+}
+
+.time-btn.active {
+  background-color: var(--primary-blue-light);
+  color: var(--primary-blue);
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Cards ═══ */
+/* ═══════════════════════════════════════ */
+.trends-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.trends-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.trends-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.trend-up {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Velocity Chart (Mock) ═══ */
+/* ═══════════════════════════════════════ */
+.velocity-chart-mock {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 120px;
+  padding-top: 10px;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 30px; /* Space for labels */
+  position: relative;
+}
+
+.v-bar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+.v-bar {
+  width: 6px;
+  background-color: var(--border-light);
+  border-radius: 4px;
+  position: absolute;
+  bottom: 0;
+  transition: height 1s ease;
+}
+
+.v-bar.active {
+  background-color: var(--primary-blue);
+}
+
+.v-day {
+  position: absolute;
+  bottom: -25px;
+  font-size: 0.65rem;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.v-day.active {
+  color: var(--primary-blue);
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Priority Distribution ═══ */
+/* ═══════════════════════════════════════ */
+.dist-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dist-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dist-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.dist-name {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.dist-val {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.dist-track {
+  height: 6px;
+  background-color: var(--bg-page);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.dist-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 1s ease;
+}
+
+.fill-critical { background-color: var(--priority-high-text); }
+.fill-high { background-color: var(--primary-blue); }
+.fill-medium { background-color: var(--text-tertiary); }
+
+/* ═══════════════════════════════════════ */
+/* ═══ Recently Completed ═══ */
+/* ═══════════════════════════════════════ */
+.trends-recent {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.section-title-with-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-title-with-link h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.view-archive-btn {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-blue);
+}
+
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recent-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+}
+
+.recent-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.recent-icon.red {
+  background-color: var(--priority-high-bg);
+  color: var(--priority-high-text);
+}
+
+.recent-icon.blue {
+  background-color: var(--primary-blue-light);
+  color: var(--primary-blue);
+}
+
+.recent-icon.gray {
+  background-color: var(--priority-low-bg);
+  color: var(--text-tertiary);
+}
+
+.recent-info h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.recent-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.recent-meta span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Powerhouse Tip ═══ */
+/* ═══════════════════════════════════════ */
+.powerhouse-tip {
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  color: white;
+  margin-top: 1rem;
+}
+
+.tip-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.7);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.powerhouse-tip h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 1.25rem;
+}
+
+.tip-btn {
+  background-color: var(--primary-blue);
+  color: white;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.tip-btn:hover {
+  background-color: var(--primary-blue-hover);
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Desktop Layout ═══ */
+/* ═══════════════════════════════════════ */
+@media (min-width: 1025px) {
+  .trends-page {
+    padding: 2.5rem 3rem;
+  }
+  
+  .trends-header .trends-brand {
+    display: none;
+  }
+
+  .trends-card, .powerhouse-tip {
+    max-width: 800px; /* Keep graphs readable on huge screens */
+  }
+}

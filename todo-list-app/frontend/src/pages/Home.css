@@ -1,152 +1,209 @@
-/*
- * Home.css — Styles for the Landing Page
- *
- * - Hero section with centered text and large fonts
- * - CTA buttons: blue primary, white outline secondary
- * - Feature cards in a responsive grid
- */
-
-/* === Page Container === */
+/* ═══════════════════════════════════════ */
+/* ═══ Home Page Layout ═══ */
+/* ═══════════════════════════════════════ */
 .home-page {
-  min-height: calc(100vh - 60px); /* Full height minus navbar */
+  min-height: calc(100vh - var(--navbar-height));
+  display: flex;
+  flex-direction: column;
 }
 
-/* ========================= */
-/* === Hero Section ======== */
-/* ========================= */
+/* ═══════════════════════════════════════ */
+/* ═══ Hero Section ═══ */
+/* ═══════════════════════════════════════ */
 .hero-section {
   text-align: center;
-  padding: 80px 20px 60px;
-  background: linear-gradient(135deg, #eff6ff 0%, #f5f7fa 100%);
+  padding: 4rem 1.5rem;
+  background: var(--gradient-page);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--primary-blue-soft);
+  color: var(--primary-blue);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  animation: slideUp 0.6s ease-out;
+}
+
+.hero-badge span {
+  background-color: var(--primary-blue);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
 }
 
 .hero-title {
-  font-size: 3rem;
+  font-size: 2.5rem;
   font-weight: 800;
-  color: #1e293b;
-  margin-bottom: 16px;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
   line-height: 1.2;
+  letter-spacing: -0.02em;
+  animation: slideUp 0.6s ease-out 0.1s backwards;
 }
 
 .hero-subtitle {
-  font-size: 1.2rem;
-  color: #64748b;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
   max-width: 600px;
-  margin: 0 auto 32px;
-  line-height: 1.7;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+  animation: slideUp 0.6s ease-out 0.2s backwards;
 }
 
-/* === CTA Button Container === */
+/* ═══ Buttons ═══ */
 .hero-buttons {
   display: flex;
   justify-content: center;
   gap: 16px;
   flex-wrap: wrap;
+  animation: slideUp 0.6s ease-out 0.3s backwards;
 }
 
-/* === Base CTA Button Style === */
 .hero-btn {
-  padding: 14px 32px;
+  padding: 14px 28px;
   font-size: 1rem;
   font-weight: 600;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   text-decoration: none;
-  transition: background-color 0.2s, transform 0.2s;
-  display: inline-block;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Primary CTA — solid blue */
 .hero-btn-primary {
-  background-color: #2563eb;
-  color: #ffffff;
+  background: var(--gradient-blue);
+  color: var(--text-white);
+  box-shadow: 0 4px 12px rgba(26, 86, 219, 0.25);
 }
 
 .hero-btn-primary:hover {
-  background-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(26, 86, 219, 0.35);
+  color: var(--text-white);
 }
 
-/* Secondary CTA — white with blue border */
 .hero-btn-secondary {
-  background-color: #ffffff;
-  color: #2563eb;
-  border: 2px solid #2563eb;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-light);
 }
 
 .hero-btn-secondary:hover {
-  background-color: #eff6ff;
+  border-color: var(--primary-blue);
+  color: var(--primary-blue);
 }
 
-/* ========================= */
-/* === Features Section ==== */
-/* ========================= */
+/* ═══════════════════════════════════════ */
+/* ═══ Features Section ═══ */
+/* ═══════════════════════════════════════ */
 .features-section {
-  padding: 60px 20px 80px;
-  max-width: 1000px;
+  padding: 5rem 1.5rem;
+  max-width: var(--desktop-max-width);
   margin: 0 auto;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.02);
 }
 
 .features-heading {
   text-align: center;
   font-size: 2rem;
-  font-weight: 700;
-  color: #1e293b;
-  margin-bottom: 40px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 3rem;
 }
 
-/* === Feature Cards Grid === */
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);  /* 3 equal columns */
-  gap: 24px;
+  grid-template-columns: 1fr;
+  gap: 2rem;
 }
 
-/* === Individual Feature Card === */
 .feature-card {
-  background-color: #ffffff;
-  border-radius: 12px;
-  padding: 32px 24px;
-  text-align: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  transition: box-shadow 0.2s;
+  background-color: var(--bg-page);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  text-align: left;
+  border: 1px solid var(--border-light);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .feature-card:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-blue-soft);
 }
 
-.feature-icon {
-  font-size: 2.5rem;
-  display: block;
-  margin-bottom: 16px;
+.feature-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.feature-icon-wrapper svg {
+  width: 24px;
+  height: 24px;
+}
+
+.feature-icon-wrapper.blue {
+  background-color: var(--primary-blue-soft);
+  color: var(--primary-blue);
+}
+
+.feature-icon-wrapper.amber {
+  background-color: var(--warning-amber-bg);
+  color: var(--warning-amber);
+}
+
+.feature-icon-wrapper.green {
+  background-color: var(--success-green-bg);
+  color: var(--success-green);
 }
 
 .feature-title {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: #1e293b;
-  margin-bottom: 12px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
 }
 
 .feature-description {
   font-size: 0.95rem;
-  color: #64748b;
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
-/* ========================= */
-/* === Responsive Styles === */
-/* ========================= */
-@media (max-width: 768px) {
+/* ═══════════════════════════════════════ */
+/* ═══ Responsive ═══ */
+/* ═══════════════════════════════════════ */
+@media (min-width: 768px) {
   .hero-title {
-    font-size: 2.2rem;
+    font-size: 3.5rem;
   }
 
   .hero-subtitle {
-    font-size: 1rem;
+    font-size: 1.25rem;
   }
 
-  /* Stack feature cards vertically on mobile */
   .features-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, 1fr);
   }
 }

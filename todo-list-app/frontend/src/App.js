@@ -7,6 +7,9 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
+import CreateTask from './pages/CreateTask';
+import Projects from './pages/Projects';
+import Trends from './pages/Trends';
 
 // A simple PrivateRoute component to protect the dashboard
 const PrivateRoute = ({ children }) => {
@@ -22,43 +25,69 @@ const PublicRoute = ({ children }) => {
   return !user ? children : <Navigate to="/dashboard" />;
 };
 
+function AppContent() {
+  const { user } = useAuth();
+
+  return (
+    <Router>
+      <div className={`App ${user ? 'authenticated' : ''}`}>
+        <Navbar />
+        <main className="main-content">
+          <Routes>
+            {/* Public Landing Page */}
+            <Route path="/" element={<Home />} />
+            
+            {/* Authentication Pages */}
+            <Route path="/login" element={
+              <PublicRoute>
+                <Login />
+              </PublicRoute>
+            } />
+            
+            <Route path="/register" element={
+              <PublicRoute>
+                <Register />
+              </PublicRoute>
+            } />
+            
+            {/* Protected Pages */}
+            <Route path="/dashboard" element={
+              <PrivateRoute>
+                <Dashboard />
+              </PrivateRoute>
+            } />
+
+            <Route path="/create" element={
+              <PrivateRoute>
+                <CreateTask />
+              </PrivateRoute>
+            } />
+
+            <Route path="/projects" element={
+              <PrivateRoute>
+                <Projects />
+              </PrivateRoute>
+            } />
+
+            <Route path="/trends" element={
+              <PrivateRoute>
+                <Trends />
+              </PrivateRoute>
+            } />
+            
+            {/* Fallback route */}
+            <Route path="*" element={<Navigate to="/" />} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
+  );
+}
+
 function App() {
   return (
     <AuthProvider>
-      <Router>
-        <div className="App">
-          <Navbar />
-          <main className="main-content">
-            <Routes>
-              {/* Public Landing Page */}
-              <Route path="/" element={<Home />} />
-              
-              {/* Authentication Pages */}
-              <Route path="/login" element={
-                <PublicRoute>
-                  <Login />
-                </PublicRoute>
-              } />
-              
-              <Route path="/register" element={
-                <PublicRoute>
-                  <Register />
-                </PublicRoute>
-              } />
-              
-              {/* Protected Dashboard */}
-              <Route path="/dashboard" element={
-                <PrivateRoute>
-                  <Dashboard />
-                </PrivateRoute>
-              } />
-              
-              {/* Fallback route */}
-              <Route path="*" element={<Navigate to="/" />} />
-            </Routes>
-          </main>
-        </div>
-      </Router>
+      <AppContent />
     </AuthProvider>
   );
 }

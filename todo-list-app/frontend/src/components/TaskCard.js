@@ -1,100 +1,95 @@
-/**
- * TaskCard.js — Single Task Display Card
- *
- * Renders a card for one task showing:
- * - Title, description, due date, and status badge
- * - Action buttons for Edit, Delete, and Mark Complete
- *
- * Props:
- *   task       - The task object { _id, title, description, dueDate, status }
- *   onEdit     - Callback when Edit button is clicked
- *   onDelete   - Callback when Delete button is clicked
- *   onComplete - Callback when Mark Complete button is clicked
- */
-
 import React from 'react';
 import './TaskCard.css';
 
 const TaskCard = ({ task, onEdit, onDelete, onComplete }) => {
-  /**
-   * Format the due date into a human-readable string
-   * e.g., "July 5, 2026"
-   */
-  const formatDate = (dateString) => {
-    if (!dateString) return 'No due date';
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
+  const isCompleted = task.status === 'Completed';
+  
+  // Determine priority level for badge display
+  const priority = task.priority || 'Medium';
+  const priorityClass = priority.toLowerCase();
+
+  // Format due date for display
+  const formatDueDate = (dateStr) => {
+    if (!dateStr) return null;
+    const date = new Date(dateStr);
+    const now = new Date();
+    const diffMs = date - now;
+    const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    
+    if (diffDays === 0) return 'Due Today';
+    if (diffDays === 1) return 'Due Tomorrow';
+    if (diffDays === -1) return 'Due Yesterday';
+    if (diffDays < 0) return `${Math.abs(diffDays)} days overdue`;
+    if (diffDays <= 7) return `In ${diffDays} days`;
+    
+    return date.toLocaleDateString('en-US', { 
+      month: 'short', 
+      day: 'numeric', 
+      year: date.getFullYear() !== now.getFullYear() ? 'numeric' : undefined 
     });
   };
 
-  /**
-   * Truncate long descriptions to keep cards compact
-   * Shows first 100 characters followed by "..."
-   */
-  const truncateText = (text, maxLength = 100) => {
-    if (!text) return 'No description';
-    if (text.length <= maxLength) return text;
-    return text.substring(0, maxLength) + '...';
-  };
-
-  // Determine if this task is completed (for conditional styling)
-  const isCompleted = task.status === 'Completed';
+  const dueDateText = formatDueDate(task.dueDate);
 
   return (
-    <div className="task-card" id={`task-card-${task._id}`}>
-      {/* === Card Header: Title + Status Badge === */}
-      <div className="task-card-header">
-        <h3 className="task-card-title" id={`task-title-${task._id}`}>
-          {task.title}
-        </h3>
-        <span
-          className={`task-card-badge ${isCompleted ? 'badge-completed' : 'badge-pending'}`}
-          id={`task-badge-${task._id}`}
+    <div className={`task-card ${isCompleted ? 'completed' : ''} priority-${priorityClass}`} id={`task-${task._id}`}>
+      {/* Checkbox */}
+      <div className="task-card-left">
+        <button 
+          className={`task-check-btn ${isCompleted ? 'checked' : ''}`}
+          onClick={() => !isCompleted && onComplete(task._id)}
+          aria-label={isCompleted ? 'Task completed' : 'Mark as complete'}
+          disabled={isCompleted}
         >
-          {task.status || 'Pending'}
-        </span>
+          {isCompleted && (
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          )}
+        </button>
       </div>
 
-      {/* === Card Body: Description + Due Date === */}
-      <p className="task-card-description" id={`task-desc-${task._id}`}>
-        {truncateText(task.description)}
-      </p>
-      <p className="task-card-date" id={`task-date-${task._id}`}>
-        📅 {formatDate(task.dueDate)}
-      </p>
+      {/* Content */}
+      <div className="task-card-content">
+        <h3 className={`task-title ${isCompleted ? 'strikethrough' : ''}`}>
+          {task.title}
+        </h3>
+        {task.description && (
+          <p className="task-desc">{task.description}</p>
+        )}
+        <div className="task-meta">
+          {dueDateText && (
+            <span className={`task-due ${isCompleted ? '' : (dueDateText.includes('overdue') ? 'overdue' : '')}`}>
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              {isCompleted ? `Completed` : dueDateText}
+            </span>
+          )}
+          {!isCompleted && (
+            <span className={`task-priority-badge ${priorityClass}`}>
+              {priority.toUpperCase()}
+            </span>
+          )}
+        </div>
+      </div>
 
-      {/* === Card Footer: Action Buttons === */}
+      {/* Actions */}
       <div className="task-card-actions">
-        {/* Edit Button — always visible */}
-        <button
-          className="task-btn task-btn-edit"
-          id={`task-edit-btn-${task._id}`}
-          onClick={() => onEdit(task)}
-        >
-          ✏️ Edit
-        </button>
-
-        {/* Mark Complete Button — only visible if task is Pending */}
         {!isCompleted && (
-          <button
-            className="task-btn task-btn-complete"
-            id={`task-complete-btn-${task._id}`}
-            onClick={() => onComplete(task._id)}
-          >
-            ✅ Complete
+          <button className="icon-action-btn edit" onClick={() => onEdit(task)} aria-label="Edit task">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
           </button>
         )}
-
-        {/* Delete Button — always visible */}
-        <button
-          className="task-btn task-btn-delete"
-          id={`task-delete-btn-${task._id}`}
-          onClick={() => onDelete(task._id)}
-        >
-          🗑️ Delete
+        <button className="icon-action-btn delete" onClick={() => onDelete(task._id)} aria-label="Delete task">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
         </button>
       </div>
     </div>

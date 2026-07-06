@@ -1,125 +1,139 @@
-/*
- * Login.css — Styles for the Login Page
- *
- * - Centered card on the page
- * - Max-width 400px
- * - White card with shadow
- * - Blue submit button
- */
-
-/* === Page Layout: Center the card vertically and horizontally === */
+/* ═══════════════════════════════════════ */
+/* ═══ Login Layout ═══ */
+/* ═══════════════════════════════════════ */
 .login-page {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: calc(100vh - 60px);  /* Full height minus navbar */
+  min-height: calc(100vh - var(--navbar-height));
   padding: 20px;
+  background-color: var(--bg-page);
 }
 
-/* === Login Card === */
 .login-card {
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  padding: 40px;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 2.5rem;
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
+  border: 1px solid var(--border-light);
+  animation: fadeIn 0.4s ease;
 }
 
-/* === Title & Subtitle === */
+/* ═══════════════════════════════════════ */
+/* ═══ Header ═══ */
+/* ═══════════════════════════════════════ */
 .login-title {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
   text-align: center;
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem;
 }
 
 .login-subtitle {
   font-size: 0.95rem;
-  color: #64748b;
+  color: var(--text-secondary);
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 2rem;
 }
 
-/* === Error Message === */
+/* ═══════════════════════════════════════ */
+/* ═══ Error ═══ */
+/* ═══════════════════════════════════════ */
 .login-error {
-  background-color: #fef2f2;
-  color: #dc2626;
+  background-color: var(--priority-high-bg);
+  color: var(--priority-high-text);
   padding: 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 0.9rem;
-  margin-bottom: 16px;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
   text-align: center;
 }
 
-/* === Form Groups === */
+/* ═══════════════════════════════════════ */
+/* ═══ Form ═══ */
+/* ═══════════════════════════════════════ */
 .login-form-group {
-  margin-bottom: 16px;
+  margin-bottom: 1.25rem;
 }
 
 .login-label {
   display: block;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #374151;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
   margin-bottom: 6px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
-/* === Inputs === */
 .login-input {
   width: 100%;
-  padding: 10px 14px;
-  border: 2px solid #e5e7eb;
-  border-radius: 8px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border-input);
+  border-radius: var(--radius-md);
   font-size: 0.95rem;
-  color: #1e293b;
-  background-color: #f9fafb;
-  transition: border-color 0.2s, background-color 0.2s;
+  color: var(--text-primary);
+  background-color: var(--bg-input);
+  transition: all 0.2s ease;
 }
 
 .login-input:focus {
-  border-color: #2563eb;
-  background-color: #ffffff;
+  border-color: var(--primary-blue);
+  background-color: var(--bg-card);
+  box-shadow: 0 0 0 3px var(--primary-blue-soft);
   outline: none;
 }
 
-/* === Submit Button === */
+.login-input::placeholder {
+  color: var(--text-tertiary);
+}
+
 .login-submit {
   width: 100%;
-  padding: 12px;
-  background-color: #2563eb;
-  color: #ffffff;
+  padding: 14px;
+  background: var(--gradient-blue);
+  color: var(--text-white);
   font-size: 1rem;
-  font-weight: 600;
-  border-radius: 8px;
-  transition: background-color 0.2s;
-  margin-top: 8px;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  margin-top: 1rem;
+  border: none;
+  cursor: pointer;
 }
 
 .login-submit:hover {
-  background-color: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(26, 86, 219, 0.25);
 }
 
 .login-submit:disabled {
-  background-color: #93c5fd;  /* Lighter blue when disabled */
+  background: var(--text-tertiary);
   cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
-/* === Footer Link === */
+/* ═══════════════════════════════════════ */
+/* ═══ Footer ═══ */
+/* ═══════════════════════════════════════ */
 .login-footer {
   text-align: center;
-  margin-top: 20px;
+  margin-top: 2rem;
   font-size: 0.9rem;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .login-footer-link {
-  color: #2563eb;
+  color: var(--text-link);
   font-weight: 600;
 }
 
 .login-footer-link:hover {
-  color: #1d4ed8;
+  color: var(--primary-blue-hover);
   text-decoration: underline;
 }

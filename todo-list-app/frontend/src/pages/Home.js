@@ -1,89 +1,91 @@
-/**
- * Home.js — Landing Page
- *
- * The first page visitors see. Contains:
- * 1. A hero section with a big heading, subtext, and CTA buttons
- * 2. A features section with three cards highlighting app benefits
- *
- * This page is shown at the "/" route for non-authenticated users.
- */
-
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Home.css';
 
 const Home = () => {
-  // Check if user is logged in (to adjust CTA buttons)
   const { user } = useAuth();
 
   return (
     <div className="home-page" id="home-page">
-      {/* ==================== */}
-      {/* === Hero Section === */}
-      {/* ==================== */}
+      {/* ═══════════════════════════════════════ */}
+      {/* ═══ Hero Section ═══ */}
+      {/* ═══════════════════════════════════════ */}
       <section className="hero-section" id="hero-section">
-        <h1 className="hero-title">Organize Your Tasks</h1>
+        <div className="hero-badge">
+          <span>NEW</span> Meet the all-new TaskFlow
+        </div>
+        <h1 className="hero-title">Organize your tasks,<br/>power your day.</h1>
         <p className="hero-subtitle">
-          A simple, powerful to-do list app to help you stay productive
-          and never miss a deadline. Manage your tasks from anywhere.
+          A simple, powerful to-do list app to help you stay productive, 
+          manage projects, and reach your flow state.
         </p>
 
-        {/* CTA Buttons */}
+        {/* ═══ CTA Buttons ═══ */}
         <div className="hero-buttons">
           {user ? (
-            /* If logged in, show Dashboard button */
             <Link to="/dashboard" className="hero-btn hero-btn-primary" id="hero-cta-dashboard">
               Go to Dashboard
             </Link>
           ) : (
-            /* If logged out, show Get Started + Login buttons */
             <>
               <Link to="/register" className="hero-btn hero-btn-primary" id="hero-cta-register">
-                Get Started
+                Get Started Free
               </Link>
               <Link to="/login" className="hero-btn hero-btn-secondary" id="hero-cta-login">
-                Login
+                Log In
               </Link>
             </>
           )}
         </div>
       </section>
 
-      {/* ========================= */}
-      {/* === Features Section === */}
-      {/* ========================= */}
+      {/* ═══════════════════════════════════════ */}
+      {/* ═══ Features Section ═══ */}
+      {/* ═══════════════════════════════════════ */}
       <section className="features-section" id="features-section">
-        <h2 className="features-heading">Why Choose TodoApp?</h2>
+        <h2 className="features-heading">Why choose TaskFlow?</h2>
 
         <div className="features-grid">
-          {/* Feature Card 1: Task Management */}
           <div className="feature-card" id="feature-card-1">
-            <span className="feature-icon">📋</span>
-            <h3 className="feature-title">Task Management</h3>
+            <div className="feature-icon-wrapper blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </div>
+            <h3 className="feature-title">Smart Dashboard</h3>
             <p className="feature-description">
-              Create, edit, and organize your tasks with ease.
-              Set due dates and track your progress effortlessly.
+              Track your daily goals, current streaks, and categorize tasks to stay on top of your workload.
             </p>
           </div>
 
-          {/* Feature Card 2: Security */}
           <div className="feature-card" id="feature-card-2">
-            <span className="feature-icon">🔒</span>
-            <h3 className="feature-title">Secure & Private</h3>
+            <div className="feature-icon-wrapper amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+            </div>
+            <h3 className="feature-title">Capacity Management</h3>
             <p className="feature-description">
-              Your data is protected with industry-standard encryption.
-              Only you can see your tasks.
+              Never overcommit again. TaskFlow helps you visualize your daily capacity when creating new tasks.
             </p>
           </div>
 
-          {/* Feature Card 3: Cloud Access */}
           <div className="feature-card" id="feature-card-3">
-            <span className="feature-icon">☁️</span>
-            <h3 className="feature-title">Access Anywhere</h3>
+            <div className="feature-icon-wrapper green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                <polyline points="17 6 23 6 23 12"></polyline>
+              </svg>
+            </div>
+            <h3 className="feature-title">Performance Trends</h3>
             <p className="feature-description">
-              Cloud-based storage means your tasks are available
-              on any device, anytime, anywhere.
+              Monitor your completion velocity and prioritize effectively with detailed weekly and monthly insights.
             </p>
           </div>
         </div>

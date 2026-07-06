@@ -1,0 +1,339 @@
+/* ═══════════════════════════════════════ */
+/* ═══ Projects Layout ═══ */
+/* ═══════════════════════════════════════ */
+.projects-page {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: fadeIn 0.4s ease;
+  position: relative;
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Header ═══ */
+/* ═══════════════════════════════════════ */
+.proj-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.proj-brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.checklist-text {
+  color: var(--primary-blue);
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Project Info ═══ */
+/* ═══════════════════════════════════════ */
+.proj-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.proj-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  letter-spacing: 0.1em;
+}
+
+.proj-info h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.proj-info p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.proj-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.proj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.proj-share-btn {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+}
+
+.proj-share-btn:hover {
+  background-color: var(--border-light);
+}
+
+.proj-new-task-btn {
+  background-color: var(--primary-blue);
+  color: var(--text-white);
+}
+
+.proj-new-task-btn:hover {
+  background-color: var(--primary-blue-hover);
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Search & Filters ═══ */
+/* ═══════════════════════════════════════ */
+.proj-search-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.proj-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+}
+
+.proj-search svg {
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.proj-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.proj-filters {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.proj-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.proj-filter-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.proj-filter-chip:hover {
+  border-color: var(--text-tertiary);
+}
+
+.proj-filter-chip.active {
+  background-color: var(--primary-blue-light);
+  color: var(--primary-blue);
+  border-color: var(--primary-blue-light);
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Sections (In Progress / Upcoming) ═══ */
+/* ═══════════════════════════════════════ */
+.proj-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.proj-section h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.section-title-with-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.count-badge {
+  background-color: var(--primary-blue-light);
+  color: var(--primary-blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.proj-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.proj-loading, .proj-empty {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  padding: 1rem 0;
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Velocity Card ═══ */
+/* ═══════════════════════════════════════ */
+.proj-velocity-card {
+  background: linear-gradient(135deg, #1E3A5F 0%, #1A365D 100%);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.velocity-info {
+  flex: 1;
+}
+
+.velocity-info h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.velocity-info p {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  line-height: 1.4;
+}
+
+.velocity-ring-container {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.velocity-ring {
+  width: 100%;
+  height: 100%;
+}
+
+.velocity-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 3;
+}
+
+.velocity-ring-fill {
+  fill: none;
+  stroke: white;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1s ease;
+}
+
+.velocity-ring-val {
+  font-family: var(--font-family);
+  font-size: 8px;
+  font-weight: 700;
+  fill: white;
+  text-anchor: middle;
+}
+
+.velocity-ring-label {
+  font-family: var(--font-family);
+  font-size: 4px;
+  font-weight: 700;
+  fill: rgba(255,255,255,0.7);
+  text-anchor: middle;
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ FAB (Mobile Only) ═══ */
+/* ═══════════════════════════════════════ */
+.fab-button {
+  position: fixed;
+  bottom: calc(var(--bottom-nav-height) + 20px);
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  background-color: var(--primary-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  z-index: 100;
+  transition: all 0.2s ease;
+}
+
+.fab-button:hover {
+  background-color: var(--primary-blue-hover);
+  transform: scale(1.05);
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Desktop Layout ═══ */
+/* ═══════════════════════════════════════ */
+@media (min-width: 1025px) {
+  .projects-page {
+    padding: 2.5rem 3rem;
+  }
+  
+  .proj-header .proj-brand {
+    display: none; /* Sidebar handles brand */
+  }
+
+  .proj-info h1 {
+    font-size: 2.25rem;
+  }
+  
+  .proj-task-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  
+  .fab-button {
+    display: none; /* Desktop uses standard button */
+  }
+}

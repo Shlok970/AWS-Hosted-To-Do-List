@@ -1,0 +1,168 @@
+/* ═══════════════════════════════════════ */
+/* ═══ Create Task Layout ═══ */
+/* ═══════════════════════════════════════ */
+.create-task-page {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.4s ease;
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Header ═══ */
+/* ═══════════════════════════════════════ */
+.create-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.back-btn {
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  margin-left: -8px;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+
+.back-btn:hover {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.create-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+}
+
+.header-placeholder {
+  width: 40px; /* Balances the back button for centering */
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Intro ═══ */
+/* ═══════════════════════════════════════ */
+.create-intro {
+  margin-bottom: 2rem;
+}
+
+.create-intro h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.create-intro p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Form Container ═══ */
+/* ═══════════════════════════════════════ */
+.create-form-container {
+  margin-bottom: 2rem;
+}
+
+.create-error {
+  background-color: var(--priority-high-bg);
+  color: var(--priority-high-text);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Capacity Indicator ═══ */
+/* ═══════════════════════════════════════ */
+.capacity-indicator {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 1.25rem;
+  background-color: var(--primary-blue-light);
+  border-radius: var(--radius-lg);
+  margin-bottom: 1.5rem;
+}
+
+.capacity-ring-container {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.capacity-ring {
+  width: 100%;
+  height: 100%;
+}
+
+.capacity-ring-bg {
+  fill: none;
+  stroke: rgba(26, 86, 219, 0.2);
+  stroke-width: 3;
+}
+
+.capacity-ring-fill {
+  fill: none;
+  stroke: var(--primary-blue);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1s ease;
+}
+
+.capacity-ring-text {
+  font-family: var(--font-family);
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--primary-blue);
+  text-anchor: middle;
+}
+
+.capacity-info {
+  flex: 1;
+}
+
+.capacity-info h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.capacity-info p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* ═══════════════════════════════════════ */
+/* ═══ Desktop Layout ═══ */
+/* ═══════════════════════════════════════ */
+@media (min-width: 1025px) {
+  .create-task-page {
+    max-width: 800px;
+    padding: 2.5rem 3rem;
+  }
+  
+  .create-header {
+    display: none; /* Hide mobile header, sidebar has navigation */
+  }
+
+  .create-intro h1 {
+    font-size: 2rem;
+  }
+}
