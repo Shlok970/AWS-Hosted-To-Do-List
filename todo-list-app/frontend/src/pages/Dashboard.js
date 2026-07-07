@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
 import * as taskService from '../services/taskService';
 import TaskCard from '../components/TaskCard';
+import { calculateStreak, calculateProductivityTrend } from '../utils/statsCalculator';
 import './Dashboard.css';
 
 const Dashboard = () => {
@@ -62,11 +63,13 @@ const Dashboard = () => {
     navigate('/create', { state: { editTask: task } });
   };
 
-  // Computed stats
   const completedTasks = tasks.filter(t => t.status === 'Completed').length;
   const totalTasks = tasks.length;
   const pendingTasks = totalTasks - completedTasks;
   const progressPercent = totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
+
+  const streak = calculateStreak(tasks);
+  const prodTrend = calculateProductivityTrend(tasks);
 
   // Filter tasks by category
   const filteredTasks = activeCategory === 'All' 
@@ -188,7 +191,7 @@ const Dashboard = () => {
             </svg>
           </div>
           <div className="streak-info">
-            <h3>12 Day</h3>
+            <h3>{streak} Day</h3>
             <p>Current Streak</p>
           </div>
         </div>
@@ -273,8 +276,8 @@ const Dashboard = () => {
       <section className="dash-analytics">
         <div className="analytics-card productivity-card">
           <div className="analytics-card-content">
-            <span className="analytics-icon">📈</span>
-            <p>Productivity up<br/><strong>14% this week</strong></p>
+            <span className="analytics-icon">{prodTrend >= 0 ? '📈' : '📉'}</span>
+            <p>Productivity {prodTrend >= 0 ? 'up' : 'down'}<br/><strong>{Math.abs(prodTrend)}% this week</strong></p>
           </div>
         </div>
         <div className="analytics-card focus-card">

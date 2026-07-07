@@ -38,6 +38,19 @@ const taskSchema = new mongoose.Schema({
     ref: 'User',                          // Tells Mongoose this references the User model
     required: true,
   },
+  priority: {
+    type: String,
+    enum: ['Low', 'Medium', 'High'],
+    default: 'Medium',
+  },
+  category: {
+    type: String,
+    default: 'General',
+  },
+  completedAt: {
+    type: Date,
+    default: null,
+  },
   createdAt: {
     type: Date,
     default: Date.now,

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import * as taskService from '../services/taskService';
+import { getCompletionVelocity, getPriorityDistribution, calculateProductivityTrend } from '../utils/statsCalculator';
 import './Trends.css';
 
 const Trends = () => {
@@ -26,11 +27,13 @@ const Trends = () => {
   }, [fetchTasks]);
 
   // Derive stats
-  const completedTasks = tasks.filter(t => t.status === 'Completed');
-  // Sort by date (mocking recent completion)
-  // In a real app we'd have a 'completedAt' field. We'll use 'updatedAt' or assume order.
-  // We'll just take the last few completed tasks.
-  const recentCompleted = [...completedTasks].slice(0, 3);
+  const completedTasks = tasks.filter(t => t.status === 'Completed' && t.completedAt);
+  // Sort by completedAt descending
+  const recentCompleted = [...completedTasks].sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt)).slice(0, 3);
+  
+  const velocityData = getCompletionVelocity(tasks);
+  const priorityDist = getPriorityDistribution(tasks);
+  const prodTrend = calculateProductivityTrend(tasks);
 
   return (
     <div className="trends-page">
@@ -73,23 +76,30 @@ const Trends = () => {
       <section className="trends-card">
         <div className="trends-card-header">
           <h3>Completion Velocity</h3>
-          <span className="trend-up">
+          <span className={`trend-${prodTrend >= 0 ? 'up' : 'down'}`}>
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-              <polyline points="17 6 23 6 23 12"></polyline>
+              {prodTrend >= 0 ? (
+                <>
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                  <polyline points="17 6 23 6 23 12"></polyline>
+                </>
+              ) : (
+                <>
+                  <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline>
+                  <polyline points="17 18 23 18 23 12"></polyline>
+                </>
+              )}
             </svg>
-            +12% from last week
+            {prodTrend > 0 ? '+' : ''}{prodTrend}% from last week
           </span>
         </div>
         <div className="velocity-chart-mock">
-          {/* A simple CSS-based bar chart mock to represent the line graph in Figma */}
-          <div className="v-bar-container"><div className="v-bar" style={{height: '30%'}}></div><span className="v-day">Mon</span></div>
-          <div className="v-bar-container"><div className="v-bar" style={{height: '45%'}}></div><span className="v-day">Tue</span></div>
-          <div className="v-bar-container"><div className="v-bar active" style={{height: '80%'}}></div><span className="v-day active">Wed</span></div>
-          <div className="v-bar-container"><div className="v-bar" style={{height: '50%'}}></div><span className="v-day">Thu</span></div>
-          <div className="v-bar-container"><div className="v-bar" style={{height: '65%'}}></div><span className="v-day">Fri</span></div>
-          <div className="v-bar-container"><div className="v-bar" style={{height: '20%'}}></div><span className="v-day">Sat</span></div>
-          <div className="v-bar-container"><div className="v-bar" style={{height: '40%'}}></div><span className="v-day">Sun</span></div>
+          {velocityData.map((d, i) => (
+            <div className="v-bar-container" key={i}>
+              <div className={`v-bar ${d.isToday ? 'active' : ''}`} style={{height: d.height}}></div>
+              <span className={`v-day ${d.isToday ? 'active' : ''}`}>{d.day}</span>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -99,26 +109,26 @@ const Trends = () => {
         <div className="dist-bars">
           <div className="dist-row">
             <div className="dist-label-row">
-              <span className="dist-name">Critical</span>
-              <span className="dist-val">42%</span>
-            </div>
-            <div className="dist-track"><div className="dist-fill fill-critical" style={{width: '42%'}}></div></div>
-          </div>
-          
-          <div className="dist-row">
-            <div className="dist-label-row">
               <span className="dist-name">High</span>
-              <span className="dist-val">35%</span>
+              <span className="dist-val">{priorityDist.High}%</span>
             </div>
-            <div className="dist-track"><div className="dist-fill fill-high" style={{width: '35%'}}></div></div>
+            <div className="dist-track"><div className="dist-fill fill-critical" style={{width: `${priorityDist.High}%`}}></div></div>
           </div>
           
           <div className="dist-row">
             <div className="dist-label-row">
               <span className="dist-name">Medium</span>
-              <span className="dist-val">23%</span>
+              <span className="dist-val">{priorityDist.Medium}%</span>
             </div>
-            <div className="dist-track"><div className="dist-fill fill-medium" style={{width: '23%'}}></div></div>
+            <div className="dist-track"><div className="dist-fill fill-high" style={{width: `${priorityDist.Medium}%`}}></div></div>
+          </div>
+          
+          <div className="dist-row">
+            <div className="dist-label-row">
+              <span className="dist-name">Low</span>
+              <span className="dist-val">{priorityDist.Low}%</span>
+            </div>
+            <div className="dist-track"><div className="dist-fill fill-medium" style={{width: `${priorityDist.Low}%`}}></div></div>
           </div>
         </div>
       </section>

@@ -14,7 +14,7 @@ import axios from 'axios';
 // Create an axios instance with the base URL from .env
 // If REACT_APP_API_URL is not set, fall back to localhost
 const api = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5000/api',
+  baseURL: process.env.REACT_APP_API_URL || 'https://cloud-based-to-do-list.onrender.com/api',
 });
 
 /**

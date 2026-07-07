@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
 import * as taskService from '../services/taskService';
 import TaskCard from '../components/TaskCard';
+import { calculateProductivityTrend } from '../utils/statsCalculator';
 import './Projects.css';
 
 const Projects = () => {
@@ -92,6 +93,10 @@ const Projects = () => {
       }
     }
   });
+
+  const completedCount = tasks.filter(t => t.status === 'Completed').length;
+  const projectProgress = tasks.length === 0 ? 0 : Math.round((completedCount / tasks.length) * 100);
+  const prodTrend = calculateProductivityTrend(tasks);
 
   return (
     <div className="projects-page">
@@ -214,7 +219,12 @@ const Projects = () => {
       <section className="proj-velocity-card">
         <div className="velocity-info">
           <h3>Project Velocity</h3>
-          <p>You're completing tasks 15% faster than last week. Flow state achieved!</p>
+          <p>
+            {prodTrend >= 0 
+              ? `You're completing tasks ${prodTrend}% faster than last week. Flow state achieved!`
+              : `Your task completion is down ${Math.abs(prodTrend)}% from last week. Let's get back on track!`
+            }
+          </p>
         </div>
         <div className="velocity-ring-container">
            <svg viewBox="0 0 36 36" className="velocity-ring">
@@ -226,12 +236,12 @@ const Projects = () => {
             />
             <path
               className="velocity-ring-fill"
-              strokeDasharray="75, 100"
+              strokeDasharray={`${projectProgress}, 100`}
               d="M18 2.0845
                 a 15.9155 15.9155 0 0 1 0 31.831
                 a 15.9155 15.9155 0 0 1 0 -31.831"
             />
-            <text x="18" y="18" className="velocity-ring-val">75%</text>
+            <text x="18" y="18" className="velocity-ring-val">{projectProgress}%</text>
             <text x="18" y="24" className="velocity-ring-label">DONE</text>
           </svg>
         </div>

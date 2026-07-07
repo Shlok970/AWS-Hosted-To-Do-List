@@ -1,16 +1,32 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import * as taskService from '../services/taskService';
 import TaskForm from '../components/TaskForm';
+import { calculateDailyCapacity } from '../utils/statsCalculator';
 import './CreateTask.css';
 
 const CreateTask = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [error, setError] = useState('');
+  const [tasks, setTasks] = useState([]);
   
   // If we navigated here with a task to edit, use it
   const editingTask = location.state?.editTask || null;
+
+  useEffect(() => {
+    const fetchTasks = async () => {
+      try {
+        const data = await taskService.getTasks();
+        setTasks(data);
+      } catch (err) {
+        console.error('Failed to fetch tasks for capacity calculation');
+      }
+    };
+    fetchTasks();
+  }, []);
+
+  const capacityPercent = calculateDailyCapacity(tasks, 5);
 
   const handleCreateOrUpdateTask = async (taskData) => {
     try {
@@ -75,17 +91,17 @@ const CreateTask = () => {
             />
             <path
               className="capacity-ring-fill"
-              strokeDasharray="75, 100"
+              strokeDasharray={`${capacityPercent}, 100`}
               d="M18 2.0845
                 a 15.9155 15.9155 0 0 1 0 31.831
                 a 15.9155 15.9155 0 0 1 0 -31.831"
             />
-            <text x="18" y="20.35" className="capacity-ring-text">75%</text>
+            <text x="18" y="20.35" className="capacity-ring-text">{capacityPercent}%</text>
           </svg>
         </div>
         <div className="capacity-info">
           <h4>Daily Capacity</h4>
-          <p>Adding this task will bring you to 85% of your planned daily workload.</p>
+          <p>Adding this task will bring you to {Math.min(capacityPercent + 20, 100)}% of your planned daily workload.</p>
         </div>
       </section>
     </div>

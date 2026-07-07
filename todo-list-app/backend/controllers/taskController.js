@@ -65,7 +65,7 @@ const createTask = async (req, res) => {
     }
 
     // Destructure the fields from the request body
-    const { title, description, dueDate, status } = req.body;
+    const { title, description, dueDate, status, priority, category } = req.body;
 
     // Create the task — attach the userId from the authenticated user
     const task = await Task.create({
@@ -73,6 +73,8 @@ const createTask = async (req, res) => {
       description,
       dueDate,
       status,
+      priority,
+      category,
       userId: req.user.id, // This comes from authMiddleware
     });
 
@@ -155,7 +157,7 @@ const completeTask = async (req, res) => {
   try {
     const task = await Task.findOneAndUpdate(
       { _id: req.params.id, userId: req.user.id },
-      { status: 'Completed' },
+      { status: 'Completed', completedAt: Date.now() },
       { new: true } // Return the updated document
     );
 
